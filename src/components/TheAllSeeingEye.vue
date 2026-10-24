@@ -82,7 +82,7 @@ const cardStyle = computed(() => ({
 </script>
 
 <template>
-  <div ref="container" class="itemWrapper">
+  <div ref="container" class="eyeWrapper">
     <div ref="target" :style="targetStyle">
       <div :style="containerStyle">
         <div :style="cardStyle">
@@ -151,7 +151,7 @@ const cardStyle = computed(() => ({
   border-radius: 50%;
 }
 
-.itemWrapper {
+.eyeWrapper {
   display: flex;
   flex-direction: column;
   align-items: center;

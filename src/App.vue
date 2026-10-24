@@ -5,7 +5,7 @@ import FooterComp from "./components/FooterComp.vue";
 </script>
 
 <template>
-  <div id="app">
+  <div id="appWrapper">
     <HeaderComp msg="What Can They See?" />
     <BodyComp />
     <FooterComp />
@@ -13,7 +13,9 @@ import FooterComp from "./components/FooterComp.vue";
 </template>
 
 <style scoped>
-#app {
+#appWrapper {
+  height: 100%;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;

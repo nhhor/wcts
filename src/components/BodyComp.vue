@@ -171,7 +171,7 @@ div {
   background: radial-gradient(
     circle at center,
     rgba(0, 0, 0, 0) 0%,
-    rgba(0, 255, 255, 0.1) 60%,
+    rgba(0, 32, 32, 0.1) 60%,
     rgba(0, 0, 0, 0) 70%
   );
 }

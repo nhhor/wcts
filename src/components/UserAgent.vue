@@ -79,37 +79,6 @@ const userAgentData = navigator.userAgent.split(/[\(\)]/);
   /* text-align: center; */
 }
 
-.itemWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  span {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-.itemTitle {
-  text-align: center;
-  font-weight: 700;
-}
-
-p {
-  text-align: center;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 0.25rem;
-  font-size: 0.9rem;
-  color: #666;
-}
-
 li {
   width: 128px;
   font-size: 0.9rem;

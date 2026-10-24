@@ -2,8 +2,9 @@
 
 <template>
   <div class="footer">
-    <h3>🚧 Work in Progress 🏗️</h3>
-    #glassHouses
+    <h4>
+      This is a simple site displaying SOME of what websites track and may sell.
+    </h4>
   </div>
 </template>
 

@@ -97,22 +97,6 @@ const grantedCount = computed(
 </template>
 
 <style scoped>
-.itemWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-}
-
-.itemTitle {
-  font-weight: 700;
-}
-
 li {
   background: rgba(255, 255, 255, 0.5);
   border-radius: 0.25rem;

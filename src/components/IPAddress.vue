@@ -47,10 +47,13 @@ onBeforeMount(() => {
     <v-tooltip class="tooltip" interactive :text="tooltip">
       <template #activator="{ props: tooltipProps }">
         <span v-bind="tooltipProps">
-          <v-icon color="error" icon="mdi-network-pos" size="x-large" />
-          <span class="itemTitle">{{ title }}</span>
+          <v-icon
+            :color="ipData?.postal ? 'error' : 'success'"
+            icon="mdi-network-pos"
+            size="x-large"
+          />
 
-          alert-octagon-outline
+          <span class="itemTitle">{{ title }}</span>
 
           {{ ipData?.ip || ipData?.status }}
           <span class="itemFooter">{{
@@ -107,38 +110,8 @@ onBeforeMount(() => {
   /* text-align: center; */
 }
 
-.itemWrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  span {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-.itemTitle {
-  font-weight: 700;
-}
-
 .itemFooter {
   font-weight: 100;
-}
-
-p {
-  text-align: center;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 0.25rem;
-  font-size: 0.9rem;
-  color: #666;
 }
 
 li {
