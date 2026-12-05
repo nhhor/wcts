@@ -21,12 +21,14 @@ import IPAddress from "./IPAddress.vue";
 
 const items = shallowRef([
   {
+    id: "all-seeing-eye",
     child: markRaw(TheAllSeeingEye),
     itemProps: {
       title: "The All-Seeing Eye",
     },
   },
   {
+    id: "mouse-position",
     child: markRaw(MousePosition),
     itemProps: {
       title: "Mouse Position",
@@ -34,6 +36,7 @@ const items = shallowRef([
     },
   },
   {
+    id: "mouse-pressed",
     child: markRaw(MousePressed),
     itemProps: {
       title: "Mouse Pressed",
@@ -41,6 +44,7 @@ const items = shallowRef([
     },
   },
   {
+    id: "key-strokes",
     child: markRaw(KeyStrokes),
     itemProps: {
       title: "Key Strokes",
@@ -48,6 +52,7 @@ const items = shallowRef([
     },
   },
   {
+    id: "permissions",
     child: markRaw(Permissions),
     itemProps: {
       title: "Permissions",
@@ -56,6 +61,7 @@ const items = shallowRef([
     },
   },
   {
+    id: "browser",
     child: markRaw(WindowNavigator),
     itemProps: {
       title: "Browser",
@@ -63,6 +69,7 @@ const items = shallowRef([
     },
   },
   {
+    id: "user-agent",
     child: markRaw(UserAgent),
     itemProps: {
       title: "User Agent",
@@ -70,6 +77,7 @@ const items = shallowRef([
     },
   },
   {
+    id: "ip-address",
     child: markRaw(IPAddress),
     itemProps: {
       title: "IP Address",
@@ -77,6 +85,7 @@ const items = shallowRef([
     },
   },
   {
+    id: "devices",
     child: markRaw(Devices),
     itemProps: {
       title: "Devices",
@@ -85,6 +94,7 @@ const items = shallowRef([
     },
   },
   {
+    id: "visits",
     child: markRaw(Visits),
     itemProps: {
       title: "Visits",
@@ -93,6 +103,7 @@ const items = shallowRef([
     },
   },
   {
+    id: "window-size",
     child: markRaw(WindowSize),
     itemProps: {
       title: "Window Size",
@@ -100,23 +111,24 @@ const items = shallowRef([
     },
   },
   {
+    id: "leopard",
     src: "https://assets.codepen.io/2017/17_05_a_amur_leopard_30.jpg",
     alt: "I never thought leopards would eat my face...",
   },
 ]);
 
-const cycleItems = (arr: any[]) => {
-  const firstElement = arr.splice(0, 1)[0];
-  const lastElement = arr.splice(-1)[0];
-  arr.unshift(lastElement);
-  arr.unshift(firstElement);
+// Item 0 stays in the centre; the rest rotate one step around the circle.
+const cycleItems = <T,>(arr: T[]): T[] => {
+  if (arr.length < 3) return arr;
+  const [first, ...rest] = arr;
+  const last = rest.pop() as T;
+  return [first as T, last, ...rest];
 };
 
-const interval = 199999; // 199999ms = 199.999 seconds = 3.333 minutes
+const interval = 9999; // 9.999 seconds
 useInterval(interval, {
   callback: () => {
-    cycleItems(items.value);
-    items.value = [...items.value];
+    items.value = cycleItems(items.value);
   },
 });
 
@@ -135,7 +147,7 @@ let m = n_items - has_mid; /* how many are ON the circle */
     <div
       v-for="(item, index) in items"
       :style="index - has_mid >= 0 ? `--i: ${index}` : null"
-      :key="index"
+      :key="item.id"
     >
       <img
         v-if="item.src && item.src.length > 0"
@@ -181,7 +193,9 @@ div {
   place-self: center;
   width: var(--d);
   --ca: calc(var(--i) * var(--ba));
-  transform: rotate(var(--ca)) translate(var(--r)) rotate(calc(-1 * var(--ca)));
+  /* `translate`, not `transform`: TransitionGroup's move animation sets an
+     inline `transform`, which would replace this and start cards off-circle. */
+  translate: calc(cos(var(--ca)) * var(--r)) calc(sin(var(--ca)) * var(--r));
 }
 
 img {
@@ -192,14 +206,6 @@ img {
 .fade-move,
 .fade-enter-active,
 .fade-leave-active {
-  transition: all 0.66s cubic-bezier(0.66, -3, 0.265, 1.55);
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-  transform: scaleY(0.01) translate(30px, 0);
-}
-.fade-leave-active {
-  position: absolute;
+  transition: all 3.33s cubic-bezier(0.34, 1.56, 0.64, 1); /* forward overshoot only */
 }
 </style>
