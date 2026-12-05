@@ -19,6 +19,6 @@ import FooterComp from "./components/FooterComp.vue";
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: #c9c9ce;
+  justify-content: space-between;
 }
 </style>

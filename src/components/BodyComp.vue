@@ -1,12 +1,6 @@
 <script setup lang="ts">
-import { shallowRef, markRaw, useTemplateRef, ref } from "vue";
-import { createCssTransition } from "vuetify/util/transitions";
-import {
-  useInterval,
-  TransitionPresets,
-  useTransition,
-  useAnimate,
-} from "@vueuse/core";
+import { shallowRef, markRaw } from "vue";
+import { useInterval } from "@vueuse/core";
 import TheAllSeeingEye from "./TheAllSeeingEye.vue";
 import MousePosition from "./MousePosition.vue";
 import MousePressed from "./MousePressed.vue";
@@ -125,7 +119,7 @@ const cycleItems = <T,>(arr: T[]): T[] => {
   return [first as T, last, ...rest];
 };
 
-const interval = 9999; // 9.999 seconds
+const interval = 29999; // 29999ms = 29.999s.
 useInterval(interval, {
   callback: () => {
     items.value = cycleItems(items.value);
@@ -154,12 +148,7 @@ let m = n_items - has_mid; /* how many are ON the circle */
         :src="item.src"
         :alt="item.alt"
       />
-      <component
-        v-if="item.child"
-        :is="item.child"
-        v-bind="item.itemProps"
-        :index="index"
-      />
+      <component v-if="item.child" :is="item.child" v-bind="item.itemProps" />
     </div>
   </TransitionGroup>
 </template>
@@ -196,6 +185,31 @@ div {
   /* `translate`, not `transform`: TransitionGroup's move animation sets an
      inline `transform`, which would replace this and start cards off-circle. */
   translate: calc(cos(var(--ca)) * var(--r)) calc(sin(var(--ca)) * var(--r));
+}
+
+/* Phones: the ring is ~760px wide, so lay the cards out as a grid instead.
+   The eye spans the top row; the rest still reorder (and animate) on rotation. */
+@media (max-width: 767px) {
+  .container {
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0 0.5rem;
+    border-radius: 0;
+    background: none;
+  }
+
+  .container div {
+    grid-area: auto;
+    place-self: stretch;
+    width: auto;
+    translate: none;
+  }
+
+  .container > div:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+  }
 }
 
 img {

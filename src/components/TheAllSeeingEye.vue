@@ -13,7 +13,7 @@ const targetStyle: CSSProperties = {
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
-  minHeight: "500px",
+  minHeight: "min(500px, 90vw)",
   transition: ".3s ease-out all",
 };
 const cardWindowStyle: CSSProperties = {
@@ -33,7 +33,7 @@ const cardWindowStyle: CSSProperties = {
 //   transition: '.3s ease-out all',
 // }
 const containerStyle: CSSProperties = {
-  margin: "3em auto",
+  margin: "min(3em, 4vw) auto",
   perspective: "300px",
 };
 
@@ -70,8 +70,8 @@ const containerStyle: CSSProperties = {
 const cardStyle = computed(() => ({
   background:
     "radial-gradient(circle at center, rgba(0, 0, 0, .1) 0%, rgba(255, 0, 0, 0.2) 25%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0) 100%)",
-  height: "70vh",
-  width: "70vh",
+  height: "min(70vh, 85vw)",
+  width: "min(70vh, 85vw)",
   borderRadius: "50%",
   overflow: "hidden",
   transition: ".3s ease-out all",
